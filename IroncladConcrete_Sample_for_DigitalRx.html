@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironclad Concrete &amp; Foundations — Licensed Concrete Contractor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C1C1B; --paper:#EDEEE9; --paper-2:#E2E4DC; --paper-3:#D6D8CE;
+    --safety:#E8531D; --safety-deep:#C4430F; --safety-tint:#FCE7DD;
+    --concrete:#8A8D85; --slate:#54564F; --line:#D3D5CC; --white:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Archivo',sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-0.01em;}
+  img,svg{display:block; max-width:100%;}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none;} }
+
+  .pitch-banner{background:var(--safety); color:white; text-align:center; padding:9px; font-size:12.5px; font-family:'IBM Plex Mono',monospace;}
+
+  nav{position:sticky; top:0; z-index:50; background:rgba(237,238,233,0.94); backdrop-filter:blur(10px); border-bottom:2px solid var(--ink); transition:box-shadow .3s ease;}
+  nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,0.08);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:78px;}
+  .brand{font-family:'Archivo',sans-serif; font-weight:900; font-size:19px; text-transform:uppercase; display:flex; align-items:center; gap:10px;}
+  .brand span{color:var(--safety);}
+  .navlinks{display:flex; gap:30px; font-size:13.5px; font-weight:600; color:var(--slate); text-transform:uppercase;}
+  .navlinks a{text-decoration:none;}
+  @media (max-width:900px){ .navlinks{display:none;} }
+  .navcta{background:var(--safety); color:white; font-size:13.5px; font-weight:700; padding:13px 24px; text-decoration:none; text-transform:uppercase; transition:background .2s;}
+  .navcta:hover{background:var(--safety-deep);}
+
+  .hero{padding:78px 0 54px; position:relative; overflow:hidden;}
+  .hero::before{content:''; position:absolute; top:-160px; right:-160px; width:480px; height:480px;
+    background:repeating-linear-gradient(45deg, rgba(28,28,27,0.03) 0 2px, transparent 2px 14px); border-radius:50%; pointer-events:none;}
+  .hero-grid{display:grid; grid-template-columns:1.2fr 0.8fr; gap:50px; align-items:start; position:relative;}
+  @media (max-width:960px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--safety-deep); margin-bottom:18px; font-weight:600;}
+  h1.display{font-size:clamp(32px,4.6vw,52px); line-height:1.02; margin-bottom:20px;}
+  .hero p.lead{font-size:16.5px; color:var(--slate); max-width:460px; margin-bottom:26px;}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:15px 28px; font-weight:700; font-size:14.5px; text-decoration:none; text-transform:uppercase; transition:all .2s ease;}
+  .btn-primary{background:var(--safety); color:white;}
+  .btn-primary:hover{background:var(--safety-deep); transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--ink); border:2px solid var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:white;}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:30px;}
+  .hero-badges{display:flex; gap:22px; flex-wrap:wrap; font-size:12px; color:var(--slate); text-transform:uppercase; font-weight:600;}
+  .hero-badges b{color:var(--safety-deep); font-family:'IBM Plex Mono',monospace;}
+
+  .ai-preview{background:var(--ink); color:white; border-radius:6px; padding:26px; position:relative; overflow:hidden;}
+  .ai-preview::before{content:''; position:absolute; top:-30px; right:-30px; width:130px; height:130px; border-radius:50%; background:radial-gradient(circle, rgba(232,83,29,0.35), transparent 70%);}
+  .ai-label{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#F0A588; margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+  .ai-label::before{content:'✦';}
+  .ai-q{font-size:13.5px; color:#C7C9C2; margin-bottom:10px; font-style:italic;}
+  .ai-a{background:#2B2A28; border-radius:4px; padding:16px; font-size:13.5px; line-height:1.6; color:#EDEEE9;}
+  .ai-a b{color:white;}
+  .ai-note{font-size:11.5px; color:#9A9C93; margin-top:14px;}
+
+  .stats-strip{background:var(--ink); padding:48px 0;}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center;}
+  @media (max-width:700px){ .stats-grid{grid-template-columns:1fr 1fr;} }
+  .stat-num{font-family:'Archivo',sans-serif; font-weight:900; font-size:32px; color:white;}
+  .stat-label{font-size:11px; color:#B5B7AD; margin-top:6px; text-transform:uppercase; letter-spacing:0.04em;}
+
+  .section{padding:76px 0;}
+  .section-head{max-width:600px; margin-bottom:44px;}
+  .kicker{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--safety-deep); margin-bottom:12px; font-weight:600;}
+  h2.display{font-size:clamp(24px,3vw,32px);}
+  .section-head p{color:var(--slate); font-size:15px; margin-top:14px; text-transform:none; font-weight:400;}
+
+  /* gallery */
+  .gallery-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:800px){ .gallery-grid{grid-template-columns:1fr;} }
+  .gallery-card{border-radius:6px; overflow:hidden; border:1px solid var(--line); background:var(--white); transition:transform .25s ease, box-shadow .25s ease;}
+  .gallery-card:hover{transform:translateY(-4px); box-shadow:0 20px 40px rgba(0,0,0,0.1);}
+  .gallery-img{height:170px; position:relative; overflow:hidden;}
+  .gallery-body{padding:18px 20px;}
+  .gallery-body h4{font-family:'Archivo',sans-serif; font-weight:700; font-size:14.5px; text-transform:uppercase; margin-bottom:6px;}
+  .gallery-body p{font-size:12.5px; color:var(--slate);}
+  .gallery-tag{position:absolute; top:12px; left:12px; background:var(--safety); color:white; font-family:'IBM Plex Mono',monospace; font-size:10.5px; padding:4px 8px; text-transform:uppercase; font-weight:600;}
+
+  .trust-strip{background:var(--paper-2); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); padding:36px 0;}
+  .trust-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center;}
+  @media (max-width:700px){ .trust-grid{grid-template-columns:1fr 1fr;} }
+  .trust-num{font-family:'Archivo',sans-serif; font-weight:900; font-size:28px; color:var(--safety-deep);}
+  .trust-label{font-size:11.5px; color:var(--slate); text-transform:uppercase; margin-top:4px;}
+
+  /* process */
+  .process-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;}
+  @media (max-width:900px){ .process-grid{grid-template-columns:1fr 1fr;} }
+  .process-step{padding:0 20px 0 0; position:relative;}
+  .process-step:not(:last-child)::after{content:''; position:absolute; top:22px; right:0; width:calc(100% - 44px); height:2px; background:var(--line);}
+  @media (max-width:900px){ .process-step:not(:last-child)::after{display:none;} }
+  .step-num{width:44px; height:44px; background:var(--ink); color:white; display:flex; align-items:center; justify-content:center; font-family:'Archivo',sans-serif; font-weight:900; margin-bottom:18px;}
+  .process-step h4{font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; text-transform:uppercase; margin-bottom:8px;}
+  .process-step p{font-size:12.5px; color:var(--slate);}
+
+  /* crew */
+  .crew-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:900px){ .crew-grid{grid-template-columns:repeat(2,1fr);} }
+  .crew-card{background:var(--white); border:1px solid var(--line); padding:24px; text-align:center;}
+  .crew-avatar{width:76px; height:76px; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-family:'Archivo',sans-serif; font-size:22px; font-weight:900; color:white;}
+  .crew-card h4{font-family:'Archivo',sans-serif; font-weight:700; font-size:14.5px; text-transform:uppercase; margin-bottom:4px;}
+  .crew-card .role{font-size:11.5px; color:var(--safety-deep); font-family:'IBM Plex Mono',monospace;}
+
+  /* reviews */
+  .review-strip{background:var(--paper-2); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);}
+  .review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:900px){ .review-grid{grid-template-columns:1fr;} }
+  .review-card{background:var(--white); border:1px solid var(--line); padding:26px;}
+  .stars{color:var(--safety); font-size:14px; margin-bottom:12px; letter-spacing:2px;}
+  .review-quote{font-size:14px; line-height:1.6; margin-bottom:16px;}
+  .review-name{font-weight:700; font-size:13px;}
+  .review-loc{font-size:11.5px; color:var(--slate);}
+
+  .service-area{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:700px){ .service-area{grid-template-columns:repeat(2,1fr);} }
+  .area{background:var(--white); padding:18px; font-size:13px; font-weight:600; text-align:center; transition:background .2s;}
+  .area:hover{background:var(--safety-tint);}
+
+  .faq{background:var(--white); border:1px solid var(--line); border-radius:4px; margin-bottom:2px;}
+  .faq-item{padding:20px 24px; border-bottom:1px solid var(--line);}
+  .faq-item:last-child{border-bottom:none;}
+  .faq-q{font-weight:700; font-size:15px; margin-bottom:8px; display:flex; gap:10px;}
+  .faq-q .schema-tag{font-family:'IBM Plex Mono',monospace; font-size:10px; background:var(--safety-tint); color:var(--safety-deep); padding:2px 6px; border-radius:2px; align-self:flex-start; margin-top:3px;}
+  .faq-a{font-size:14px; color:var(--slate);}
+
+  .quote-card{background:var(--ink); color:white; border-radius:6px; padding:44px; display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; position:relative; overflow:hidden;}
+  .quote-card::before{content:''; position:absolute; bottom:-100px; left:-100px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(232,83,29,0.2), transparent 70%);}
+  @media (max-width:800px){ .quote-card{grid-template-columns:1fr;} }
+  .quote-card h2{font-family:'Archivo',sans-serif; font-weight:900; font-size:26px; text-transform:uppercase; margin-bottom:12px;}
+  .quote-card p{color:#C7C9C2; font-size:14px;}
+  .fake-form{background:white; border-radius:4px; padding:26px; position:relative;}
+  .fake-field{margin-bottom:14px;}
+  .fake-field label{display:block; font-size:11px; color:var(--slate); margin-bottom:5px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase;}
+  .fake-field .box{border:1px solid var(--line); border-radius:2px; padding:11px 12px; font-size:13.5px; color:#9A9C93; background:var(--paper);}
+  .fake-submit{background:var(--safety); color:white; text-align:center; padding:13px; font-weight:700; font-size:13.5px; text-transform:uppercase; margin-top:8px; transition:background .2s;}
+  .fake-submit:hover{background:var(--safety-deep);}
+
+  footer{background:var(--paper-2); padding:56px 0 32px; border-top:2px solid var(--ink);}
+  .foot-grid{display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:36px; margin-bottom:44px;}
+  @media (max-width:800px){ .foot-grid{grid-template-columns:1fr 1fr;} }
+  .foot-brand{font-family:'Archivo',sans-serif; font-weight:900; font-size:18px; text-transform:uppercase; margin-bottom:12px;}
+  footer p{color:var(--slate); font-size:13px;}
+  footer h4{font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--slate); margin-bottom:14px; font-family:'IBM Plex Mono',monospace; font-weight:600;}
+  footer ul{list-style:none;}
+  footer li{margin-bottom:9px; font-size:13px;}
+  .foot-bottom{border-top:1px solid var(--line); padding-top:22px; display:flex; justify-content:space-between; font-size:11.5px; color:var(--slate); flex-wrap:wrap; gap:10px;}
+</style>
+</head>
+<body>
+<div class="pitch-banner">SAMPLE BUILD — created by QivaLabs to show AI-SEO local-service site work for Digital Rx · not a live client</div>
+
+<nav id="nav">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26"><rect x="3" y="14" width="20" height="9" fill="#8A8D85"/><rect x="3" y="10" width="20" height="3" fill="#E8531D"/></svg>
+      Ironclad <span>Concrete</span>
+    </div>
+    <div class="navlinks">
+      <a href="#work">Our Work</a>
+      <a href="#process">Process</a>
+      <a href="#areas">Service Areas</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="navcta" href="#quote">Free Estimate</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow reveal">Licensed &amp; Insured · 18 Years in Business</div>
+      <h1 class="display reveal">Concrete done right, the first time.</h1>
+      <p class="lead reveal">Driveways, foundations, and flatwork for homeowners and contractors across the metro. Free on-site quotes within 24 hours.</p>
+      <div class="cta-row reveal">
+        <a href="#quote" class="btn btn-primary">Get a Free Quote</a>
+        <a href="#work" class="btn btn-ghost">See Our Work</a>
+      </div>
+      <div class="hero-badges reveal">
+        <span><b>1,200+</b> Driveways Poured</span>
+        <span><b>4.9★</b> Average Rating</span>
+        <span><b>24hr</b> Quote Turnaround</span>
+      </div>
+    </div>
+    <div class="ai-preview reveal">
+      <div class="ai-label">How this page reads in an AI Overview</div>
+      <div class="ai-q">"How much does a concrete driveway cost?"</div>
+      <div class="ai-a"><b>Ironclad Concrete &amp; Foundations</b> quotes driveways at $8–$14 per sq ft depending on thickness and finish, with free on-site estimates within 24 hours. Licensed and insured, serving the metro area for 18 years.</div>
+      <div class="ai-note">Built with direct-answer-first structure + FAQPage schema, so assistants like this can quote the business accurately — not a competitor.</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="wrap stats-grid">
+    <div class="reveal"><div class="stat-num" data-count="18">0</div><div class="stat-label">Years in Business</div></div>
+    <div class="reveal"><div class="stat-num" data-count="1200" data-suffix="+">0</div><div class="stat-label">Driveways Poured</div></div>
+    <div class="reveal"><div class="stat-num" data-count="49" data-suffix="/10">0</div><div class="stat-label">Average Rating x10</div></div>
+    <div class="reveal"><div class="stat-num" data-count="24" data-suffix="hr">0</div><div class="stat-label">Quote Turnaround</div></div>
+  </div>
+</div>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Recent Work</div>
+      <h2 class="display">Projects across the metro</h2>
+      <p>A sample of the driveways, foundations, and flatwork we've poured this year.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card reveal">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#B8BAB2,#8A8D85);"><span class="gallery-tag">Driveway</span></div>
+        <div class="gallery-body"><h4>Northgate Residence</h4><p>1,400 sq ft exposed-aggregate driveway, 4-day turnaround.</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#9A9C93,#6B6D64);"><span class="gallery-tag">Foundation</span></div>
+        <div class="gallery-body"><h4>Fairview New Build</h4><p>Full foundation pour for a 3-bed spec home, GC subcontract.</p></div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#C7C9C0,#9A9C93);"><span class="gallery-tag">Flatwork</span></div>
+        <div class="gallery-body"><h4>Riverside Patio</h4><p>Stamped concrete patio + walkway, 620 sq ft.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap trust-grid">
+    <div><div class="trust-num mono">18</div><div class="trust-label">Years Licensed</div></div>
+    <div><div class="trust-num mono">$2M</div><div class="trust-label">Liability Coverage</div></div>
+    <div><div class="trust-num mono">A+</div><div class="trust-label">BBB Rating</div></div>
+    <div><div class="trust-num mono">0</div><div class="trust-label">Missed Deadlines '25</div></div>
+  </div>
+</div>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">How It Works</div>
+      <h2 class="display">Quote to cure, four steps</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal"><div class="step-num">01</div><h4>Free Quote</h4><p>On-site estimate within 24 hours of your call.</p></div>
+      <div class="process-step reveal"><div class="step-num">02</div><h4>Schedule</h4><p>Locked-in pour date, weather-contingency built in.</p></div>
+      <div class="process-step reveal"><div class="step-num">03</div><h4>Pour Day</h4><p>Site prep, forming, and pour — typically done in one day.</p></div>
+      <div class="process-step reveal"><div class="step-num">04</div><h4>Cure &amp; Walkthrough</h4><p>7-day light-traffic cure, final walkthrough before we invoice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="crew">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">The Crew</div>
+      <h2 class="display">Same crew, every job — no rotating subcontractors</h2>
+    </div>
+    <div class="crew-grid">
+      <div class="crew-card reveal"><div class="crew-avatar" style="background:#54564F;">RT</div><h4>Ray Torres</h4><div class="role">Owner / Foreman</div></div>
+      <div class="crew-card reveal"><div class="crew-avatar" style="background:#E8531D;">DM</div><h4>Dana Marsh</h4><div class="role">Crew Lead</div></div>
+      <div class="crew-card reveal"><div class="crew-avatar" style="background:#8A8D85;">LK</div><h4>Luis Kim</h4><div class="role">Finisher</div></div>
+      <div class="crew-card reveal"><div class="crew-avatar" style="background:#1C1C1B;">AB</div><h4>Amir Bello</h4><div class="role">Estimator</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="review-strip">
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Reviews</div>
+        <h2 class="display">What the metro says</h2>
+      </div>
+      <div class="review-grid">
+        <div class="review-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="review-quote">Quote in 20 minutes, pour was done in a day, and the driveway's held up two winters with zero cracking.</div>
+          <div class="review-name">Tom R.</div><div class="review-loc">Northgate</div>
+        </div>
+        <div class="review-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="review-quote">We subcontract flatwork to Ironclad on every build now — they've never missed a pour date.</div>
+          <div class="review-name">Metro Build Co.</div><div class="review-loc">General Contractor</div>
+        </div>
+        <div class="review-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="review-quote">Handled the permit for us, which we didn't even know we needed. Saved us a headache.</div>
+          <div class="review-name">Priya S.</div><div class="review-loc">Fairview</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="areas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Service Area Pages</div>
+      <h2 class="display">Built for local search, city by city</h2>
+    </div>
+    <div class="service-area">
+      <div class="area reveal">Concrete — Northgate</div>
+      <div class="area reveal">Concrete — Fairview</div>
+      <div class="area reveal">Concrete — Riverside</div>
+      <div class="area reveal">Concrete — Millbrook</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Frequently Asked — with schema markup</div>
+      <h2 class="display">Real questions, structured for humans and AI alike</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <div class="faq-q"><span class="schema-tag">FAQPage</span>How long does a concrete driveway take to cure?</div>
+        <div class="faq-a">7 days before light foot traffic, 28 days before parking vehicles on it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="schema-tag">FAQPage</span>Do you work with general contractors?</div>
+        <div class="faq-a">Yes — about a third of our jobs are subcontracted flatwork for builders across the metro.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="schema-tag">FAQPage</span>Is a permit required for a new driveway?</div>
+        <div class="faq-a">In most cities we serve, yes — we handle the permit application as part of every quote.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quote">
+  <div class="wrap">
+    <div class="quote-card reveal">
+      <div>
+        <h2>Get your free quote</h2>
+        <p>On-site estimate within 24 hours. No obligation, no pressure — just a number you can trust.</p>
+      </div>
+      <div class="fake-form">
+        <div class="fake-field"><label>Name</label><div class="box">Mike Torres</div></div>
+        <div class="fake-field"><label>Project type</label><div class="box">Driveway</div></div>
+        <div class="fake-field"><label>Address / ZIP</label><div class="box">Northgate, 40214</div></div>
+        <div class="fake-submit">Request Free Quote</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Ironclad Concrete</div>
+        <p>Licensed concrete contractor serving the metro area for 18 years. Driveways, foundations, flatwork.</p>
+      </div>
+      <div><h4>Services</h4><ul><li>Driveways</li><li>Foundations</li><li>Flatwork</li></ul></div>
+      <div><h4>Company</h4><ul><li>Our Work</li><li>The Crew</li><li>Reviews</li></ul></div>
+      <div><h4>Contact</h4><ul><li>(555) 019-2244</li><li>quotes@ironcladconcrete.com</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>Ironclad Concrete &amp; Foundations is a fictional demo business.</span>
+      <span>Sample build by QivaLabs — not affiliated with any real entity.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 20); });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  const counters = document.querySelectorAll('.stat-num');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const el = e.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const dur = 1200;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => cio.observe(el));
+</script>
+
+</body>
+</html>
